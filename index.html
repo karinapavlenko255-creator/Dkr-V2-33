@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДКР (І семестр) — Варіант 2 | Основи галузевої економіки та підприємництва</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { font-family: 'Times New Roman', Times, Georgia, serif !important; }
+        body {
+            background: radial-gradient(circle at top left, #f8fafc 0%, #eef2f6 50%, #e2e8f0 100%);
+        }
+        .academic-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+        }
+        .gold-accent {
+            border-top: 4px solid #1e3a8a;
+        }
+        @media print {
+            body { background: #fff !important; color: #000 !important; font-size: 12pt; }
+            .no-print { display: none !important; }
+            .print-box { border: 1.5px solid #1e293b !important; box-shadow: none !important; break-inside: avoid; }
+            @page { margin: 1.2cm; size: A4; }
+        }
+    </style>
+</head>
+<body class="text-slate-900 min-h-screen flex flex-col">
+
+    <!-- Верхня панель -->
+    <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white py-5 px-4 sm:px-8 shadow-lg border-b-2 border-amber-500/80 no-print">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+                <p class="text-xs uppercase tracking-widest text-amber-300 font-bold">Директорська контрольна робота • І семестр</p>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-wide mt-0.5">Основи галузевої економіки та підприємництва — Варіант 2</h1>
+            </div>
+            <div id="statusBadge" class="hidden items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-xl border border-white/20 text-base">
+                <span class="text-slate-200">Порушень вкладок:</span>
+                <span id="violationCounter" class="font-bold text-emerald-300 text-lg">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Модальне вікно попередження про порушення академічної доброчесності -->
+    <div id="violationModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-red-500">
+            <div class="flex items-center gap-3 text-red-600 mb-3">
+                <svg class="w-8 h-8 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+                <h2 class="text-lg font-bold">Зафіксовано порушення!</h2>
+            </div>
+            <p class="text-slate-700 text-sm leading-relaxed mb-3">
+                Ви вийшли з вікна тестування або перемкнули вкладку браузера. Подію записано до протоколу роботи з фіксацією точного часу.
+            </p>
+            <div class="bg-red-50 border border-red-200 rounded-xl p-3 text-sm text-red-800 mb-5">
+                <p><strong>Загальна кількість порушень:</strong> <span id="modalViolationCount">1</span></p>
+                <p><strong>Штраф до підсумкової оцінки:</strong> -<span id="modalPenaltyPoints">1</span> бал(и)</p>
+            </div>
+            <button type="button" onclick="closeViolationModal()" class="w-full py-3 px-4 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl transition cursor-pointer">
+                Зрозуміло, повернутися до роботи
+            </button>
+        </div>
+    </div>
+
+    <!-- Загальне повідомлення про помилку валідації -->
+    <div id="toastMessage" class="fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-xl border border-slate-700 z-40 hidden max-w-sm text-sm no-print"></div>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ЕКРАН 1: Інструктаж, Академічна доброчесність, Критерії та Реєстрація -->
+        <section id="introScreen" class="space-y-6 no-print">
+            <!-- Блок академічної доброчесності -->
+            <div class="academic-card gold-accent rounded-2xl p-6 sm:p-7">
+                <div class="flex items-start gap-3.5 mb-4">
+                    <div class="p-2.5 bg-amber-100 text-amber-900 rounded-xl border border-amber-300 shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Правила академічної доброчесності</h2>
+                        <p class="text-base text-slate-600">Обов’язково ознайомтеся перед початком виконання роботи</p>
+                    </div>
+                </div>
+                <ul class="space-y-2.5 text-base text-slate-800 list-disc pl-6 leading-relaxed">
+                    <li>Директорська контрольна робота виконується <strong>індивідуально та самостійно</strong> без використання додаткових джерел.</li>
+                    <li><strong>Заборонено виходити з вікна тесту, згортати браузер або перемикатися на інші вкладки</strong> під час виконання завдань.</li>
+                    <li>Система автоматично фіксує кожен вихід із тесту. За кожне зафіксоване порушення підсумкова оцінка <strong>знижується на 1 бал</strong>, а час виходу відображається у фінальному PDF-звіті для викладача.</li>
+                    <li>Під час проходження тесту підказки щодо правильності відповідей відсутні.</li>
+                </ul>
+            </div>
+
+            <!-- Блок критеріїв оцінювання -->
+            <div class="academic-card rounded-2xl p-6 sm:p-7">
+                <h2 class="text-xl font-bold text-slate-900 mb-1">Критерії оцінювання (12-бальна шкала)</h2>
+                <p class="text-base text-slate-600 mb-4">Максимальна сума за безпомилкове виконання всіх блоків — <strong>12 балів</strong>:</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-base text-left border-collapse border border-slate-300 rounded-xl overflow-hidden">
+                        <thead class="bg-slate-100 text-slate-900">
+                            <tr>
+                                <th class="p-3 border border-slate-300 font-bold">Блок завдань</th>
+                                <th class="p-3 border border-slate-300 font-bold text-center w-28">Макс. бал</th>
+                                <th class="p-3 border border-slate-300 font-bold">Критерії нарахування</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr>
+                                <td class="p-3 border border-slate-200 font-medium">Блок № 1. Тести (8 × 0,5 б.)</td>
+                                <td class="p-3 border border-slate-200 text-center font-semibold">4 бали</td>
+                                <td class="p-3 border border-slate-200">0,5 бала за кожну правильну відповідь; 0 балів — за неправильну або пропущену.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-200 font-medium">Блок № 2. Відкриті запитання (3 × 1 б.)</td>
+                                <td class="p-3 border border-slate-200 text-center font-semibold">3 бали</td>
+                                <td class="p-3 border border-slate-200">1 бал — повна обґрунтована відповідь (2–3 речення) з термінами і прикладами; 0,5 бала — неповна відповідь; 0 балів — відсутня. Перевіряється викладачем.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-200 font-medium">Блок № 3. Відповідність (4 × 0,5 б.)</td>
+                                <td class="p-3 border border-slate-200 text-center font-semibold">2 бали</td>
+                                <td class="p-3 border border-slate-200">0,5 бала за кожну правильно встановлену логічну пару («термін — визначення»).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-200 font-medium">Блок № 4. Обліково-розрахункова задача</td>
+                                <td class="p-3 border border-slate-200 text-center font-semibold">3 бали</td>
+                                <td class="p-3 border border-slate-200">1 бал — правильне заповнення реквізитів операцій у таблиці; 1 бал — підрахунок підсумків надходжень і витрат; 1 бал — обчислення чистої різниці.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <strong>Рівні навчальних досягнень:</strong> 1–3 бали — початковий; 4–6 балів — середній; 7–9 балів — достатній; 10–12 балів — високий.
+                </div>
+            </div>
+
+            <!-- Форма ідентифікації студента -->
+            <div class="academic-card rounded-2xl p-6 sm:p-7">
+                <h2 class="text-xl font-bold text-slate-900 mb-4">Ідентифікація студента(ки)</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                    <div class="sm:col-span-2">
+                        <label for="studentName" class="block text-base font-bold text-slate-800 mb-1">Прізвище, ім’я та по батькові повністю <span class="text-red-600">*</span></label>
+                        <input type="text" id="studentName" placeholder="Наприклад: Бондаренко Ірина Сергіївна" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-800 focus:ring-2 focus:ring-blue-100 outline-none text-base">
+                    </div>
+                    <div>
+                        <label for="studentGroup" class="block text-base font-bold text-slate-800 mb-1">Номер групи <span class="text-red-600">*</span></label>
+                        <input type="text" id="studentGroup" placeholder="Наприклад: 33" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-800 focus:ring-2 focus:ring-blue-100 outline-none text-base">
+                    </div>
+                </div>
+                <label class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer mb-5">
+                    <input type="checkbox" id="honestyCheck" class="mt-1 w-4 h-4 text-blue-800 rounded border-slate-300">
+                    <span class="text-base text-slate-800">Я зобов’язуюся дотримуватися принципів академічної доброчесності, виконувати роботу самостійно та не перемикати вкладки під час тестування.</span>
+                </label>
+                <button type="button" onclick="startTest()" class="w-full sm:w-auto px-8 py-3.5 bg-blue-900 hover:bg-blue-800 text-white font-bold text-base rounded-xl shadow-md transition cursor-pointer">
+                    Розпочати виконання Варіанта 2
+                </button>
+            </div>
+        </section>
+
+        <!-- ЕКРАН 2: Проходження тесту -->
+        <section id="testScreen" class="hidden space-y-6 no-print">
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm text-blue-900">
+                <div><strong>Виконавець:</strong> <span id="activeStudentInfo"></span></div>
+                <div class="text-xs text-blue-700">Режим контролю активності ввімкнено</div>
+            </div>
+
+            <!-- Блок 1 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                <div class="border-b border-slate-100 pb-3">
+                    <h2 class="text-lg font-bold text-slate-900">Блок № 1. Тестові завдання</h2>
+                    <p class="text-sm text-slate-500">Оберіть одну правильну відповідь у кожному завданні (по 0,5 бала; разом 4 бали)</p>
+                </div>
+                <div id="mcqContainer" class="space-y-6"></div>
+            </div>
+
+            <!-- Блок 2 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                <div class="border-b border-slate-100 pb-3">
+                    <h2 class="text-lg font-bold text-slate-900">Блок № 2. Запитання з відкритою відповіддю</h2>
+                    <p class="text-sm text-slate-500">Дайте чітку й аргументовану відповідь у 2–3 реченнях (по 1 балу; разом 3 бали)</p>
+                </div>
+                <div id="openContainer" class="space-y-5"></div>
+            </div>
+
+            <!-- Блок 3 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <div class="border-b border-slate-100 pb-3">
+                    <h2 class="text-lg font-bold text-slate-900">Блок № 3. Завдання на відповідність</h2>
+                    <p class="text-sm text-slate-500">Установіть відповідність між елементами активів і капіталу підприємства та їхнім економічним змістом (по 0,5 бала; разом 2 бали)</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm space-y-1.5 text-slate-700">
+                    <p><strong>а)</strong> Капітал, сформований за рахунок внесків власників та нерозподіленого прибутку підприємства.</p>
+                    <p><strong>б)</strong> Поточні та довгострокові борги підприємства перед кредиторами, постачальниками чи бюджетом.</p>
+                    <p><strong>в)</strong> Основні засоби, нематеріальні активи та інші ресурси, що використовуються понад один рік або операційний цикл.</p>
+                    <p><strong>г)</strong> Запаси, дебіторська заборгованість, грошові кошти, які споживаються чи перетворюються на гроші протягом операційного циклу або до 12 місяців.</p>
+                </div>
+                <div id="matchingContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"></div>
+            </div>
+
+            <!-- Блок 4 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <div class="border-b border-slate-100 pb-3">
+                    <h2 class="text-lg font-bold text-slate-900">Блок № 4. Розрахунково-аналітична задача (3 бали)</h2>
+                    <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+                        Фізична особа — підприємець (ФОП) на спрощеній системі оподаткування здійснила такі господарські операції:
+                        <strong>01.12.2026</strong> — надходження коштів на рахунок у сумі <strong>5 000 грн</strong> (виписка банку № 1);
+                        <strong>02.12.2026</strong> — витрати на закупівлю витратних матеріалів у сумі <strong>400 грн</strong> (фіскальний чек № 2);
+                        <strong>03.12.2026</strong> — надходження виручки в сумі <strong>4 000 грн</strong> (квитанція/чек № 3).
+                    </p>
+                    <p class="text-sm font-semibold text-slate-800 mt-1">Завдання: 1) заповніть таблицю обліку надходжень і витрат та підрахуйте підсумки; 2) обчисліть чисту різницю між загальними надходженнями та витратами за три дні.</p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm border-collapse border border-slate-300">
+                        <thead class="bg-slate-100">
+                            <tr>
+                                <th class="p-2.5 border border-slate-300 text-center w-14">№ з/п</th>
+                                <th class="p-2.5 border border-slate-300 text-left w-32">Дата</th>
+                                <th class="p-2.5 border border-slate-300 text-left">Документ</th>
+                                <th class="p-2.5 border border-slate-300 text-left w-36">Надходження, грн</th>
+                                <th class="p-2.5 border border-slate-300 text-left w-36">Витрати, грн</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-2 border border-slate-300 text-center font-semibold">1</td>
+                                <td class="p-1.5 border border-slate-300"><input type="text" id="r1_date" placeholder="ДД.ММ.РРРР" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm"></td>
+                                <td class="p-1.5 border border-slate-300"><input type="text" id="r1_doc" placeholder="Назва та № документа" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm"></td>
+                                <td class="p-1.5 border border-slate-300"><input type="number" step="any" id="r1_in" placeholder="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm"></td>
+                                <td class="p-1.5 border border-slate-300"><input type="number" step="any" id="r1_out" placeholder="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border border-slate-300 text-center font-semibold">2</td>
+                                <td class="p-1.5 border border-slate-300"><input type="text" id="r2_date" placeholder="ДД.ММ.РРРР" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm"></td>
+                                <td class="p-1.5 border border-slate-300"><input type="text" id="r2_doc" placeholder="Назва та № документа" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm"></td>
+                                <td class="p-1.5 border border-slate-300"><input type="number" step="any" id="r2_in" placeholder="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm"></td>
+                                <td class="p-1.5 border border-slate-300"><input type="number" step="any" id="r2_out" placeholder="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border border-slate-300 text-center font-semibold">3</td>
+                                <td class="p-1.5 border border-slate-300"><input type="text" id="r3_date" placeholder="ДД.ММ.РРРР" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm"></td>
+                                <td class="p-1.5 border border-slate-300"><input type="text" id="r3_doc" placeholder="Назва та № документа" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm"></td>
+                                <td class="p-1.5 border border-slate-300"><input type="number" step="any" id="r3_in" placeholder="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm"></td>
+                                <td class="p-1.5 border border-slate-300"><input type="number" step="any" id="r3_out" placeholder="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm"></td>
+                            </tr>
+                            <tr class="bg-slate-50 font-bold">
+                                <td class="p-2 border border-slate-300 text-center">УСЬОГО</td>
+                                <td class="p-2 border border-slate-300 text-center">—</td>
+                                <td class="p-2 border border-slate-300 text-center">—</td>
+                                <td class="p-1.5 border border-slate-300"><input type="number" step="any" id="tot_in" placeholder="Разом надходження" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-400 text-sm font-bold"></td>
+                                <td class="p-1.5 border border-slate-300"><input type="number" step="any" id="tot_out" placeholder="Разом витрати" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-400 text-sm font-bold"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pt-1">
+                    <label for="netDiff" class="block text-sm font-semibold text-slate-700 mb-1">Чиста різниця (загальні надходження мінус загальні витрати), грн:</label>
+                    <input type="number" step="any" id="netDiff" placeholder="Введіть суму у гривнях" class="w-full sm:w-72 px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-semibold">
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2">
+                <button type="button" onclick="finishTest()" class="w-full sm:w-auto px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition cursor-pointer">
+                    Завершити роботу та сформувати звіт для PDF
+                </button>
+            </div>
+        </section>
+
+        <!-- ЕКРАН 3: Звіт для збереження у PDF та друку -->
+        <section id="reportScreen" class="hidden space-y-6">
+            <!-- Панель керування друком/PDF (не друкується) -->
+            <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+                <div>
+                    <h2 class="text-lg font-bold text-emerald-400">Роботу завершено та зафіксовано!</h2>
+                    <p class="text-sm text-slate-300 mt-1">Натисніть кнопку праворуч, у вікні друку оберіть <strong>«Зберегти як PDF»</strong> та надішліть файл викладачу.</p>
+                </div>
+                <button type="button" onclick="window.print()" class="px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl shadow transition shrink-0 cursor-pointer flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                    </svg>
+                    Зберегти звіт у PDF / Друк
+                </button>
+            </div>
+
+            <!-- Офіційний бланк звіту (виводиться на друк / PDF) -->
+            <div id="printableReport" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-300 space-y-6 print-box">
+                <div class="text-center border-b-2 border-slate-800 pb-4">
+                    <p class="text-xs uppercase tracking-widest text-slate-500 font-semibold">Протокол результатів виконання</p>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1">ДИРЕКТОРСЬКА КОНТРОЛЬНА РОБОТА (І семестр)</h2>
+                    <p class="text-sm font-medium text-slate-700">Предмет: «Основи галузевої економіки та підприємництва» • Варіант 2</p>
+                </div>
+
+                <!-- Дані студента та протокол доброчесності -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
+                    <div>
+                        <p class="text-slate-500 text-xs">Прізвище, ім’я, по батькові студента(ки):</p>
+                        <p id="repStudentName" class="font-bold text-slate-900 text-base"></p>
+                    </div>
+                    <div>
+                        <p class="text-slate-500 text-xs">Група / Дата та час завершення:</p>
+                        <p class="font-bold text-slate-900">Група № <span id="repStudentGroup"></span> • <span id="repTimestamp"></span></p>
+                    </div>
+                    <div class="sm:col-span-2 pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-slate-600">Контроль академічної доброчесності: </span>
+                            <span id="repIntegrityStatus" class="font-bold"></span>
+                        </div>
+                        <div id="repViolationLog" class="text-xs text-red-700 w-full"></div>
+                    </div>
+                </div>
+
+                <!-- Зведена таблиця балів для викладача -->
+                <div>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800 mb-2">Зведена відомість оцінювання (12-бальна шкала)</h3>
+                    <table class="w-full text-sm border-collapse border border-slate-300">
+                        <thead class="bg-slate-100">
+                            <tr>
+                                <th class="p-2.5 border border-slate-300 text-left">Блок контрольної роботи</th>
+                                <th class="p-2.5 border border-slate-300 text-center w-24">Макс. бал</th>
+                                <th class="p-2.5 border border-slate-300 text-center w-36">Набраний бал</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300">Блок № 1. Тестові завдання (автоматична перевірка)</td>
+                                <td class="p-2.5 border border-slate-300 text-center">4,0</td>
+                                <td id="repScoreB1" class="p-2.5 border border-slate-300 text-center font-bold"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300">Блок № 2. Відкриті запитання (оцінює викладач)</td>
+                                <td class="p-2.5 border border-slate-300 text-center">3,0</td>
+                                <td class="p-2.5 border border-slate-300 text-center text-slate-400">_______ / 3,0</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300">Блок № 3. Завдання на відповідність (автоматична перевірка)</td>
+                                <td class="p-2.5 border border-slate-300 text-center">2,0</td>
+                                <td id="repScoreB3" class="p-2.5 border border-slate-300 text-center font-bold"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300">Блок № 4. Обліково-розрахункова задача (автоматична перевірка)</td>
+                                <td class="p-2.5 border border-slate-300 text-center">3,0</td>
+                                <td id="repScoreB4" class="p-2.5 border border-slate-300 text-center font-bold"></td>
+                            </tr>
+                            <tr class="bg-red-50/60">
+                                <td class="p-2.5 border border-slate-300 font-medium text-red-800">Штраф за порушення академічної доброчесності (-1 бал за вихід)</td>
+                                <td class="p-2.5 border border-slate-300 text-center">—</td>
+                                <td id="repPenalty" class="p-2.5 border border-slate-300 text-center font-bold text-red-700"></td>
+                            </tr>
+                            <tr class="bg-slate-100 font-bold">
+                                <td class="p-2.5 border border-slate-300">ПОПЕРЕДНІЙ АВТОМАТИЧНИЙ БАЛ (без Блоку № 2):</td>
+                                <td class="p-2.5 border border-slate-300 text-center">9,0</td>
+                                <td id="repAutoTotal" class="p-2.5 border border-slate-300 text-center text-base"></td>
+                            </tr>
+                            <tr class="bg-slate-200 font-bold">
+                                <td class="p-2.5 border border-slate-300">ПІДСУМКОВА ОЦІНКА ВИКЛАДАЧА (з урахуванням штрафу):</td>
+                                <td class="p-2.5 border border-slate-300 text-center">12</td>
+                                <td class="p-2.5 border border-slate-300 text-center">_______ / 12</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Деталізація відповідей студента -->
+                <div id="repDetails" class="space-y-4 text-sm"></div>
+
+                <div class="pt-4 border-t border-slate-300 flex flex-col sm:flex-row justify-between gap-4 text-sm">
+                    <div><strong>Викладач:</strong> ___________________ Каріна ПАВЛЕНКО</div>
+                    <div><strong>Підпис викладача:</strong> ___________________</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Дані Варіанта 2
+        const mcqData = [
+            {
+                q: "1. Яка фундаментальна проблема лежить в основі економічної науки незалежно від форми господарювання?",
+                options: [
+                    "а) Відсутність грошового обігу.",
+                    "б) Обмеженість виробничих ресурсів при безмежності людських потреб.",
+                    "в) Неможливість експорту аграрної продукції.",
+                    "г) Обов'язкова державність усіх підприємств."
+                ],
+                correct: 1
+            },
+            {
+                q: "2. Впровадження елементів точного землеробства (GPS-навігація, диференційоване внесення добрив, агродрони) є прикладом впливу на АПК:",
+                options: [
+                    "а) Лише інфляційних процесів.",
+                    "б) Цифрової трансформації та інновацій.",
+                    "в) Повної відмови від механізації.",
+                    "г) Зменшення ролі кваліфікованих кадрів."
+                ],
+                correct: 1
+            },
+            {
+                q: "3. Яка організаційно-правова форма найчастіше використовується для залучення значного капіталу та управління великими агрохолдингами?",
+                options: [
+                    "а) Фізична особа — підприємець (ФОП).",
+                    "б) Акціонерне товариство (АТ).",
+                    "в) Особисте селянське господарство без реєстрації юрособи.",
+                    "г) Одноосібне домогосподарство."
+                ],
+                correct: 1
+            },
+            {
+                q: "4. Який економічний стимул створює приватна власність на земельну ділянку для її власника?",
+                options: [
+                    "а) Заборону передавати землю в оренду чи спадок.",
+                    "б) Зацікавленість у збереженні родючості ґрунтів і довгостроковій ефективності.",
+                    "в) Звільнення від усіх податків і зборів назавжди.",
+                    "г) Автоматичне отримання державних дотацій без звітності."
+                ],
+                correct: 1
+            },
+            {
+                q: "5. Стійке зростання цін на пальне, мінеральні добрива та засоби захисту рослин без пропорційного зростання якості товару свідчить про:",
+                options: [
+                    "а) Дефляцію.",
+                    "б) Інфляцію (зокрема інфляцію витрат).",
+                    "в) Зростання купівельної спроможності національної валюти.",
+                    "г) Зниження собівартості сільськогосподарської продукції."
+                ],
+                correct: 1
+            },
+            {
+                q: "6. Витрати на пальне та заробітну плату механізатора, які можна прямо віднести на конкретний вид робіт (наприклад, оранку певного поля), належать до:",
+                options: [
+                    "а) Прямих витрат.",
+                    "б) Загальноадміністративних витрат.",
+                    "в) Витрат на збут.",
+                    "г) Позареалізаційних збитків."
+                ],
+                correct: 0
+            },
+            {
+                q: "7. Які обов’язкові реквізити надають первинному документу юридичної та доказової сили в бухгалтерському обліку?",
+                options: [
+                    "а) Назва документа, дата складання, зміст і обсяг господарської операції та підписи відповідальних осіб.",
+                    "б) Колір паперу та декоративне оформлення бланка.",
+                    "в) Фотографія об’єкта господарської операції.",
+                    "г) Письмове погодження з усіма покупцями на ринку."
+                ],
+                correct: 0
+            },
+            {
+                q: "8. Показник рентабельності продажів (у %) обчислюється за формулою:",
+                options: [
+                    "а) (Чистий прибуток / Чистий дохід від реалізації) × 100%.",
+                    "б) (Чистий дохід від реалізації / Чистий прибуток) × 100%.",
+                    "в) (Амортизація / Собівартість) × 100%.",
+                    "г) (Витрати / Прибуток) × 100%."
+                ],
+                correct: 0
+            }
+        ];
+
+        const openQuestions = [
+            "1. Опишіть трисферну структуру АПК та поясніть його значення для продовольчої безпеки й експортного потенціалу України.",
+            "2. Розкрийте взаємодію основних суб’єктів економіки (домогосподарств/громадян, підприємств і держави) в аграрному секторі.",
+            "3. Які практичні дії механізатора/тракториста дозволяють зменшити витрати ПММ під час польових робіт без втрати якості обробітку ґрунту?"
+        ];
+
+        const matchingTerms = [
+            { id: "m1", label: "1. Оборотні активи", correct: "г" },
+            { id: "m2", label: "2. Необоротні активи", correct: "в" },
+            { id: "m3", label: "3. Власний капітал", correct: "а" },
+            { id: "m4", label: "4. Зобов’язання", correct: "б" }
+        ];
+
+        let isTestActive = false;
+        let violations = [];
+        let lastViolationTime = 0;
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastMessage');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+
+        function renderQuestions() {
+            const mcqContainer = document.getElementById('mcqContainer');
+            mcqContainer.innerHTML = mcqData.map((item, idx) => `
+                <div class="space-y-2.5">
+                    <p class="font-semibold text-slate-900 text-sm sm:text-base">${item.q}</p>
+                    <div class="space-y-2 pl-1">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="mcq_${idx}" value="${oIdx}" class="w-4 h-4 text-blue-600">
+                                <span class="text-sm text-slate-800">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const openContainer = document.getElementById('openContainer');
+            openContainer.innerHTML = openQuestions.map((q, idx) => `
+                <div class="space-y-2">
+                    <label for="open_${idx}" class="block font-semibold text-slate-900 text-sm sm:text-base">${q}</label>
+                    <textarea id="open_${idx}" rows="3" placeholder="Введіть вашу відповідь (2–3 речення)..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm"></textarea>
+                </div>
+            `).join('');
+
+            const matchingContainer = document.getElementById('matchingContainer');
+            matchingContainer.innerHTML = matchingTerms.map(t => `
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 bg-white">
+                    <span class="font-semibold text-sm text-slate-800">${t.label}</span>
+                    <select id="${t.id}" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold bg-slate-50 focus:border-blue-600 outline-none">
+                        <option value="">Оберіть...</option>
+                        <option value="а">а</option>
+                        <option value="б">б</option>
+                        <option value="в">в</option>
+                        <option value="г">г</option>
+                    </select>
+                </div>
+            `).join('');
+        }
+
+        function startTest() {
+            const name = document.getElementById('studentName').value.trim();
+            const group = document.getElementById('studentGroup').value.trim();
+            const agreed = document.getElementById('honestyCheck').checked;
+
+            if (name.split(/\s+/).length < 2) {
+                showToast("Будь ласка, введіть повністю прізвище, ім’я та по батькові.");
+                return;
+            }
+            if (!group) {
+                showToast("Будь ласка, вкажіть номер вашої групи.");
+                return;
+            }
+            if (!agreed) {
+                showToast("Підтвердіть ознайомлення з правилами академічної доброчесності.");
+                return;
+            }
+
+            renderQuestions();
+            document.getElementById('activeStudentInfo').textContent = `${name} (Група № ${group})`;
+            document.getElementById('introScreen').classList.add('hidden');
+            document.getElementById('testScreen').classList.remove('hidden');
+            document.getElementById('statusBadge').classList.remove('hidden');
+            document.getElementById('statusBadge').classList.add('flex');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            isTestActive = true;
+        }
+
+        function recordViolation(reason) {
+            if (!isTestActive) return;
+            const now = Date.now();
+            if (now - lastViolationTime < 1500) return;
+            lastViolationTime = now;
+
+            const timeStr = new Date().toLocaleTimeString('uk-UA');
+            violations.push(`${timeStr} (${reason})`);
+
+            const count = violations.length;
+            const badgeCounter = document.getElementById('violationCounter');
+            badgeCounter.textContent = count;
+            badgeCounter.className = "font-bold text-red-400";
+
+            document.getElementById('modalViolationCount').textContent = count;
+            document.getElementById('modalPenaltyPoints').textContent = count;
+            document.getElementById('violationModal').classList.remove('hidden');
+            document.getElementById('violationModal').classList.add('flex');
+        }
+
+        function closeViolationModal() {
+            document.getElementById('violationModal').classList.add('hidden');
+            document.getElementById('violationModal').classList.remove('flex');
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && isTestActive) {
+                recordViolation("перемикання вкладки або згортання вікна");
+            }
+        });
+
+        window.addEventListener('blur', () => {
+            if (isTestActive) {
+                recordViolation("вихід із фокусу вікна тесту");
+            }
+        });
+
+        function finishTest() {
+            for (let i = 0; i < mcqData.length; i++) {
+                if (!document.querySelector(`input[name="mcq_${i}"]:checked`)) {
+                    showToast(`Оберіть варіант відповіді у тесті № ${i + 1} (Блок № 1).`);
+                    return;
+                }
+            }
+            for (const t of matchingTerms) {
+                if (!document.getElementById(t.id).value) {
+                    showToast(`Установіть відповідність для "${t.label}" (Блок № 3).`);
+                    return;
+                }
+            }
+
+            isTestActive = false;
+
+            const name = document.getElementById('studentName').value.trim();
+            const group = document.getElementById('studentGroup').value.trim();
+            const finishDate = new Date().toLocaleString('uk-UA');
+
+            // Підрахунок Блоку 1
+            let scoreB1 = 0;
+            const b1Rows = mcqData.map((item, idx) => {
+                const selectedVal = parseInt(document.querySelector(`input[name="mcq_${idx}"]:checked`).value, 10);
+                const isRight = selectedVal === item.correct;
+                if (isRight) scoreB1 += 0.5;
+                return `
+                    <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50">
+                        <p class="font-medium text-slate-900">${item.q}</p>
+                        <p class="text-xs mt-1">Відповідь студента: <strong>${item.options[selectedVal]}</strong> 
+                        <span class="ml-2 font-semibold ${isRight ? 'text-emerald-700' : 'text-red-700'}">[${isRight ? '+0,5 б.' : '0 б. — правильно: ' + item.options[item.correct]}]</span></p>
+                    </div>
+                `;
+            }).join('');
+
+            // Блок 2
+            const b2Rows = openQuestions.map((q, idx) => {
+                const ans = document.getElementById(`open_${idx}`).value.trim() || "Відповідь не надано";
+                return `
+                    <div class="p-2.5 rounded-lg border border-slate-200">
+                        <p class="font-medium text-slate-900">${q}</p>
+                        <p class="mt-1 text-slate-800 whitespace-pre-wrap bg-slate-50 p-2 rounded border border-slate-100">${escapeHtml(ans)}</p>
+                        <p class="text-xs text-slate-500 mt-1 text-right">Оцінка викладача: ______ / 1,0 бал</p>
+                    </div>
+                `;
+            }).join('');
+
+            // Підрахунок Блоку 3
+            let scoreB3 = 0;
+            const b3Rows = matchingTerms.map(t => {
+                const val = document.getElementById(t.id).value;
+                const isRight = val === t.correct;
+                if (isRight) scoreB3 += 0.5;
+                return `<span class="inline-block mr-4">${t.label}: <strong>${val}</strong> (${isRight ? '+0,5 б.' : '0 б., вірно: ' + t.correct})</span>`;
+            }).join('');
+
+            // Підрахунок Блоку 4 (таблиця ФОП + різниця = 3 бали)
+            const r1_date = document.getElementById('r1_date').value.trim();
+            const r1_doc = document.getElementById('r1_doc').value.trim();
+            const r1_in = parseFloat(document.getElementById('r1_in').value) || 0;
+            const r1_out = parseFloat(document.getElementById('r1_out').value) || 0;
+
+            const r2_date = document.getElementById('r2_date').value.trim();
+            const r2_doc = document.getElementById('r2_doc').value.trim();
+            const r2_in = parseFloat(document.getElementById('r2_in').value) || 0;
+            const r2_out = parseFloat(document.getElementById('r2_out').value) || 0;
+
+            const r3_date = document.getElementById('r3_date').value.trim();
+            const r3_doc = document.getElementById('r3_doc').value.trim();
+            const r3_in = parseFloat(document.getElementById('r3_in').value) || 0;
+            const r3_out = parseFloat(document.getElementById('r3_out').value) || 0;
+
+            const tot_in = parseFloat(document.getElementById('tot_in').value);
+            const tot_out = parseFloat(document.getElementById('tot_out').value);
+            const netDiff = parseFloat(document.getElementById('netDiff').value);
+
+            let scoreB4 = 0;
+            const row1Ok = r1_date.includes("01.12") && r1_in === 5000 && r1_out === 0 && r1_doc.length >= 3;
+            const row2Ok = r2_date.includes("02.12") && r2_out === 400 && r2_in === 0 && r2_doc.length >= 3;
+            const row3Ok = r3_date.includes("03.12") && r3_in === 4000 && r3_out === 0 && r3_doc.length >= 3;
+            if (row1Ok && row2Ok && row3Ok) scoreB4 += 1;
+            if (tot_in === 9000 && tot_out === 400) scoreB4 += 1;
+            if (netDiff === 8600) scoreB4 += 1;
+
+            const penalty = violations.length;
+            const rawAuto = scoreB1 + scoreB3 + scoreB4;
+            const netAuto = Math.max(0, rawAuto - penalty);
+
+            // Заповнення звіту
+            document.getElementById('repStudentName').textContent = name;
+            document.getElementById('repStudentGroup').textContent = group;
+            document.getElementById('repTimestamp').textContent = finishDate;
+
+            const integrityEl = document.getElementById('repIntegrityStatus');
+            const logEl = document.getElementById('repViolationLog');
+            if (penalty === 0) {
+                integrityEl.textContent = "Порушень не зафіксовано (0 виходів із вікна тесту)";
+                integrityEl.className = "font-bold text-emerald-700";
+                logEl.textContent = "";
+            } else {
+                integrityEl.textContent = `Зафіксовано порушень: ${penalty} (штраф -${penalty} б.)`;
+                integrityEl.className = "font-bold text-red-700";
+                logEl.textContent = "Журнал виходів: " + violations.join("; ");
+            }
+
+            document.getElementById('repScoreB1').textContent = `${scoreB1.toFixed(1).replace('.', ',')} / 4,0`;
+            document.getElementById('repScoreB3').textContent = `${scoreB3.toFixed(1).replace('.', ',')} / 2,0`;
+            document.getElementById('repScoreB4').textContent = `${scoreB4.toFixed(1).replace('.', ',')} / 3,0`;
+            document.getElementById('repPenalty').textContent = penalty > 0 ? `-${penalty},0` : "0";
+            document.getElementById('repAutoTotal').textContent = `${netAuto.toFixed(1).replace('.', ',')} б.`;
+
+            document.getElementById('repDetails').innerHTML = `
+                <div>
+                    <h4 class="font-bold text-slate-900 border-b border-slate-200 pb-1 mb-2">Деталізація Блоку № 1 (Тести)</h4>
+                    <div class="space-y-2">${b1Rows}</div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 border-b border-slate-200 pb-1 mb-2">Відповіді Блоку № 2 (Відкриті запитання)</h4>
+                    <div class="space-y-2">${b2Rows}</div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 border-b border-slate-200 pb-1 mb-2">Деталізація Блоку № 3 (Відповідність)</h4>
+                    <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50">${b3Rows}</div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 border-b border-slate-200 pb-1 mb-2">Деталізація Блоку № 4 (Таблиця обліку ФОП)</h4>
+                    <table class="w-full text-xs border-collapse border border-slate-300 mb-2">
+                        <thead class="bg-slate-100">
+                            <tr>
+                                <th class="p-1.5 border border-slate-300">№</th>
+                                <th class="p-1.5 border border-slate-300">Дата</th>
+                                <th class="p-1.5 border border-slate-300">Документ</th>
+                                <th class="p-1.5 border border-slate-300">Надходження, грн</th>
+                                <th class="p-1.5 border border-slate-300">Витрати, грн</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-1.5 border border-slate-300 text-center">1</td>
+                                <td class="p-1.5 border border-slate-300">${escapeHtml(r1_date || '—')}</td>
+                                <td class="p-1.5 border border-slate-300">${escapeHtml(r1_doc || '—')}</td>
+                                <td class="p-1.5 border border-slate-300 text-right">${r1_in}</td>
+                                <td class="p-1.5 border border-slate-300 text-right">${r1_out}</td>
+                            </tr>
+                            <tr>
+                                <td class="p-1.5 border border-slate-300 text-center">2</td>
+                                <td class="p-1.5 border border-slate-300">${escapeHtml(r2_date || '—')}</td>
+                                <td class="p-1.5 border border-slate-300">${escapeHtml(r2_doc || '—')}</td>
+                                <td class="p-1.5 border border-slate-300 text-right">${r2_in}</td>
+                                <td class="p-1.5 border border-slate-300 text-right">${r2_out}</td>
+                            </tr>
+                            <tr>
+                                <td class="p-1.5 border border-slate-300 text-center">3</td>
+                                <td class="p-1.5 border border-slate-300">${escapeHtml(r3_date || '—')}</td>
+                                <td class="p-1.5 border border-slate-300">${escapeHtml(r3_doc || '—')}</td>
+                                <td class="p-1.5 border border-slate-300 text-right">${r3_in}</td>
+                                <td class="p-1.5 border border-slate-300 text-right">${r3_out}</td>
+                            </tr>
+                            <tr class="bg-slate-50 font-bold">
+                                <td class="p-1.5 border border-slate-300 text-center">УСЬОГО</td>
+                                <td class="p-1.5 border border-slate-300 text-center">—</td>
+                                <td class="p-1.5 border border-slate-300 text-center">—</td>
+                                <td class="p-1.5 border border-slate-300 text-right">${isNaN(tot_in) ? '—' : tot_in} <span class="font-normal text-slate-500">(ет. 9000)</span></td>
+                                <td class="p-1.5 border border-slate-300 text-right">${isNaN(tot_out) ? '—' : tot_out} <span class="font-normal text-slate-500">(ет. 400)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Чиста різниця (надходження мінус витрати):</strong> ${isNaN(netDiff) ? '—' : netDiff + ' грн'} <span class="text-xs text-slate-500">(еталон: 8 600 грн)</span></p>
+                </div>
+            `;
+
+            document.getElementById('testScreen').classList.add('hidden');
+            document.getElementById('statusBadge').classList.add('hidden');
+            document.getElementById('reportScreen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
